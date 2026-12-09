@@ -1,37 +1,70 @@
+
 <!DOCTYPE html>
-<html lang=""pt-BR">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-content="width=device-width,
-initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Controle de Entregas</title>
-    <link rel="stylesheet"
-href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Controle de Entregas</h1>
-    <p>Gerencie suas entregas e acompanhe seus resultados.</p>
+    <main class="container">
 
-    <h2>Painel de Controle</h2>
+        <header>
+            <h1>Controle de Entregas</h1>
+            <p>Gerencie suas entregas e acompanhe seus resultados.</p>
+        </header>
 
-    <p>Suas finanças começam aqui.</p>
+        <section class="painel">
+            <h2>Painel de Controle</h2>
 
-    <h2>Calculadora de Lucro</h2>
+            <div class="indicadores">
 
-    <label>Valor recebido pela Rota:</label>
-    <input type="number" id="valor-rota" placeholder="Ex: 260">
+                <div class="indicador">
+                    <h3>Faturamento</h3>
+                    <p id="faturamento">R$ 0,00</p>
+                </div>
 
-    <p></p><label>Valor do Combustível:</label>
-    <input type="number" id="gasto-combustivel" placeholder="Ex: 100">
+                <div class="indicador">
+                    <h3>Despesas</h3>
+                    <p id="despesas">R$ 0,00</p>
+                </div>
 
-    <button
-    onclick="calcularLucro()">Calcular Lucro</button>
+                <div class="indicador">
+                    <h3>Lucro Líquido</h3>
+                    <p id="lucro-total">R$ 0,00</p>
+                </div>
 
-    <p id="resultado">Seu Lucro aparecerá aqui.</p>
-   
+            </div>
+        </section>
+
+        <section class="calculadora">
+            <h2>Registrar Entrega</h2>
+
+            <label for="valor-rota">Valor recebido pela rota:</label>
+            <input type="number" id="valor-rota" placeholder="Ex: 260" min="0" step="0.01">
+
+            <label for="gasto-combustivel">Gasto com combustível:</label>
+            <input type="number" id="gasto-combustivel" placeholder="Ex: 100" min="0" step="0.01">
+
+            <button type="button" onclick="registrarEntrega()">
+                Registrar Entrega
+            </button>
+
+        </section>
+
+        <section class="historico">
+            <h2>Histórico de Entregas</h2>
+
+            <div id="lista-entregas">
+                <p>Nenhuma entrega registrada.</p>
+            </div>
+        </section>
+
+    </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
