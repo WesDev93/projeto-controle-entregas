@@ -5,92 +5,174 @@
 
 body {
     background-color: #dde3e9;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     margin: 0;
-    padding: 40px;
+    padding: 40px 20px;
     color: #1e293b;
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1100px;
     margin: 0 auto;
 }
+
+/* Cabeçalho */
 
 header {
     margin-bottom: 35px;
 }
 
+.subtitulo {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
 h1 {
     color: #1e293b;
-    font-size: 32px;
-    margin-bottom: 10px;
+    font-size: 34px;
+    margin: 10px 0;
 }
 
 h2 {
     color: #2563eb;
     font-size: 22px;
+    margin-top: 0;
 }
 
 p {
     color: #64748b;
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
+/* Seções */
+
 .painel,
-.calculadora {
+.calculadora,
+.historico {
     background-color: #ffffff;
     padding: 25px;
-    border-radius: 12px;
+    border-radius: 14px;
     margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Indicadores financeiros */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.indicador {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.indicador h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 12px;
+    font-weight: normal;
+}
+
+.indicador p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #1e293b;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.indicador-lucro {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+#faturamento {
+    color: #2563eb;
+}
+
+#despesas {
+    color: #dc2626;
+}
+
+#lucro-total,
+#media-lucro,
+#margem-lucro {
+    color: #16a34a;
+}
+
+.valor-negativo {
+    color: #dc2626 !important;
+}
+
+/* Formulário */
+
+.campos-formulario {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 label {
     display: block;
     margin-bottom: 8px;
     color: #334155;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-input {
+input,
+select {
     display: block;
     width: 100%;
-    max-width: 350px;
     padding: 12px;
     margin-bottom: 20px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
     font-size: 15px;
+    color: #334155;
+    background-color: #ffffff;
 }
+
+select {
+    max-width: 350px;
+    cursor: pointer;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+/* Botões */
 
 button {
     background-color: #2563eb;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 12px 22px;
     border-radius: 7px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
 }
 
 button:hover {
     background-color: #1d4ed8;
 }
 
-#resultado {
-    margin-top: 20px;
-    font-weight: bold;
-}
-
-
-.entrega-item {
-    background-color: #f8fafc;
-    padding: 18px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    border: 1px solid #e2e8f0;
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .botao-excluir {
@@ -103,13 +185,130 @@ button:hover {
     background-color: #b91c1c;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 20px;
+.botao-exportar {
+    background-color: #0f766e;
+}
+
+.botao-exportar:hover {
+    background-color: #115e59;
+}
+
+/* Histórico */
+
+.cabecalho-historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cabecalho-historico h2 {
+    margin: 0;
+}
+
+.entrega-item {
+    background-color: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #e2e8f0;
+    line-height: 1.8;
+}
+
+.entrega-item strong {
+    color: #2563eb;
+}
+
+.lucro-entrega {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* Mensagens */
+
+#mensagem {
+    margin: 12px 0 0;
+    color: #16a34a;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#mensagem:empty {
+    display: none;
+}
+
+#mensagem.erro {
+    color: #dc2626;
+}
+
+/* Rodapé */
+
+footer {
+    text-align: center;
+    padding: 10px;
+}
+
+footer p {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+/* Responsividade */
+
+@media (max-width: 800px) {
+
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .entrega-item {
+    .campos-formulario {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .painel,
+    .calculadora,
+    .historico {
+        padding: 16px;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .indicador p {
+        font-size: 23px;
+    }
+
+    .entrega-item,
+    .cabecalho-historico {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .calculadora button {
+        width: 100%;
+    }
+
 }

@@ -1,23 +1,37 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de controle financeiro de entregas e rotas.">
     <title>Controle de Entregas</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <main class="container">
 
         <header>
+            <span class="subtitulo">GESTÃO FINANCEIRA</span>
             <h1>Controle de Entregas</h1>
             <p>Gerencie suas entregas e acompanhe seus resultados.</p>
         </header>
 
         <section class="painel">
+
             <h2>Painel de Controle</h2>
+
+            <label for="filtro-periodo">Período de consulta:</label>
+
+            <select id="filtro-periodo">
+                <option value="todos">Todas as entregas</option>
+                <option value="hoje">Hoje</option>
+                <option value="semana">Últimos 7 dias</option>
+                <option value="mes">Mês atual</option>
+            </select>
 
             <div class="indicadores">
 
@@ -27,44 +41,101 @@
                 </div>
 
                 <div class="indicador">
-                    <h3>Despesas</h3>
+                    <h3>Despesas com combustível</h3>
                     <p id="despesas">R$ 0,00</p>
                 </div>
 
-                <div class="indicador">
-                    <h3>Lucro Líquido</h3>
+                <div class="indicador indicador-lucro">
+                    <h3>Lucro após combustível</h3>
                     <p id="lucro-total">R$ 0,00</p>
                 </div>
 
+                <div class="indicador">
+                    <h3>Rotas realizadas</h3>
+                    <p id="total-entregas">0</p>
+                </div>
+
+                <div class="indicador">
+                    <h3>Média de lucro por rota</h3>
+                    <p id="media-lucro">R$ 0,00</p>
+                </div>
+
+                <div class="indicador">
+                    <h3>Margem após combustível</h3>
+                    <p id="margem-lucro">0%</p>
+                </div>
+
             </div>
+
         </section>
 
         <section class="calculadora">
+
             <h2>Registrar Entrega</h2>
 
-            <label for="valor-rota">Valor recebido pela rota:</label>
-            <input type="number" id="valor-rota" placeholder="Ex: 260" min="0" step="0.01">
+            <form id="form-entrega">
 
-            <label for="gasto-combustivel">Gasto com combustível:</label>
-            <input type="number" id="gasto-combustivel" placeholder="Ex: 100" min="0" step="0.01">
+                <div class="campos-formulario">
 
-            <button type="button" onclick="registrarEntrega()">
-                Registrar Entrega
-            </button>
+                    <div class="campo">
+                        <label for="data-entrega">Data da entrega:</label>
+                        <input type="date" id="data-entrega" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="valor-rota">Valor recebido pela rota:</label>
+                        <input type="number" id="valor-rota"
+                            placeholder="Ex: 350"
+                            min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="gasto-combustivel">Gasto com combustível:</label>
+                        <input type="number" id="gasto-combustivel"
+                            placeholder="Ex: 80"
+                            min="0" step="0.01" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Registrar Entrega
+                </button>
+
+                <p id="mensagem" role="status"></p>
+
+            </form>
 
         </section>
 
         <section class="historico">
-            <h2>Histórico de Entregas</h2>
+
+            <div class="cabecalho-historico">
+
+                <h2>Histórico de Entregas</h2>
+
+                <button type="button" id="botao-exportar"
+                    class="botao-exportar">
+                    Exportar CSV
+                </button>
+
+            </div>
 
             <div id="lista-entregas">
                 <p>Nenhuma entrega registrada.</p>
             </div>
+
         </section>
+
+        <footer>
+            <p>Controle de Entregas | Versão 1.0.0</p>
+            <p>Desenvolvido por WesDev93</p>
+        </footer>
 
     </main>
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
