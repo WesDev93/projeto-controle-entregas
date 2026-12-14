@@ -6,7 +6,7 @@
 
 ### Transformando ideias em tecnologia.
 
-![Versão](https://img.shields.io/badge/versão-2.0.1-blue)
+![Versão](https://img.shields.io/badge/versão-2.0.2-blue)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
@@ -139,6 +139,12 @@ e despesas registradas pelo usuário.
 
 ## 📋 Histórico de versões
 
+### v2.0.2 — Correção de compatibilidade
+
+- Correção do carregamento das logos da Uber e Shopee.
+- Padronização dos nomes dos arquivos em letras minúsculas.
+- Correção de compatibilidade com o GitHub Pages.
+
 ### v2.0.1 — Identidade visual WFloW
 
 - Criação da identidade visual WFloW.
@@ -152,6 +158,7 @@ e despesas registradas pelo usuário.
 - Refinamento dos modos claro e escuro.
 - Versionamento dos arquivos CSS e JavaScript.
 - Melhorias na experiência do usuário.
+
 
 ### v2.0.0 — Expansão do sistema
 
