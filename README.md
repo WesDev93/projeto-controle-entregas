@@ -1,68 +1,107 @@
 
 # 🚚 Controle de Entregas
 
-Sistema web de controle financeiro desenvolvido para
-profissionais que trabalham com entregas e rotas.
+![Versão](https://img.shields.io/badge/versão-2.0.0-blue)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 
-## 🎯 Objetivo
+## 📌 Sobre o projeto
 
-Facilitar o registro de rotas, o acompanhamento de
-receitas, despesas com combustível e resultados financeiros.
+Sistema de gestão financeira e operacional desenvolvido para
+motoristas profissionais e entregadores autônomos.
 
-O projeto foi inspirado em uma necessidade real da
-minha rotina profissional como entregador.
+O projeto nasceu da minha experiência profissional com entregas,
+buscando facilitar o controle de receitas, despesas, veículos
+e resultados financeiros.
 
-## ⚙️ Funcionalidades
+## 🌐 Acesse o sistema
 
-- Cadastro de entregas por data.
-- Cálculo automático de faturamento.
-- Controle de despesas com combustível.
-- Cálculo de lucro após combustível.
-- Média de lucro por rota.
-- Margem de lucro.
-- Contador de rotas realizadas.
-- Filtros por período.
-- Histórico de entregas.
-- Exclusão de registros com confirmação.
-- Exportação de dados em CSV.
-- Armazenamento local com localStorage.
+https://wesdev93.github.io/projeto-controle-entregas/
+
+## 🚀 Funcionalidades
+
+- Painel de indicadores financeiros.
+- Cadastro, edição e exclusão de rotas.
+- Cadastro e gerenciamento de veículos.
+- Categorias de veículos com ilustrações SVG.
+- Controle de quilometragem.
+- Controle de despesas e manutenções.
+- Cálculo de custo por quilômetro.
+- Gráficos financeiros.
+- Metas mensais de faturamento.
+- Filtros por período, parceiro e veículo.
+- Temas personalizados por parceiro.
+- Painel financeiro consolidado.
+- Exportação de relatórios em CSV.
+- Backup e restauração de dados em JSON.
+- Modo escuro.
 - Interface responsiva.
+- Armazenamento local de dados.
+
+## 🎨 Parceiros disponíveis
+
+- Mercado Livre
+- Amazon
+- Shopee
+- Uber
+- Autônomo
+
+Cada parceiro possui uma identidade visual personalizada
+e permite o acompanhamento individual dos registros financeiros.
 
 ## 💻 Tecnologias utilizadas
 
 - HTML5
 - CSS3
 - JavaScript
+- LocalStorage
+- SVG
 - Git
-- GitHub
+- GitHub Pages
 
-## 🚀 Como executar
+## ⚙️ Como executar localmente
 
 1. Clone ou baixe este repositório.
 2. Abra o arquivo index.html no navegador.
-3. Comece a registrar suas entregas.
 
 Não é necessário instalar dependências.
 
+## 🔒 Armazenamento e limitações
+
+Os dados são armazenados localmente no navegador do usuário.
+
+O sistema ainda não possui autenticação, banco de dados
+na nuvem ou sincronização entre dispositivos.
+
+Recomenda-se realizar backups regularmente.
+
+Os resultados financeiros consideram apenas as receitas
+e despesas registradas pelo usuário.
+
+## 📈 Próximas melhorias
+
+- Autenticação de usuários.
+- Banco de dados na nuvem.
+- Sincronização entre dispositivos.
+- Aprimoramento dos relatórios financeiros.
+- Evolução baseada no feedback dos usuários.
+
 ## 📚 Aprendizado
 
-Projeto desenvolvido durante minha formação em
-Análise e Desenvolvimento de Sistemas, com apoio de
-inteligência artificial para aprendizado, implementação
-e revisão de código.
+Projeto desenvolvido durante minha formação em Análise
+e Desenvolvimento de Sistemas, com apoio de inteligência
+artificial na implementação, revisão e aprendizado.
 
-## 📌 Limitações
+## ⚠️ Aviso
 
-Os dados são armazenados localmente no navegador.
-O cálculo de lucro considera apenas os gastos
-com combustível.
+Este é um projeto independente, sem vínculo oficial com
+as empresas mencionadas.
 
 ## 👨‍💻 Autor
 
-Weslley Santos — WesDev93
+Weslley Santos
 
 Estudante de Análise e Desenvolvimento de Sistemas.
 
-## 📦 Versão
-
-1.0.0
+GitHub: https://github.com/WesDev93
