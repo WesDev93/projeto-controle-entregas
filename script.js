@@ -65,7 +65,72 @@ $('cancelarCadastro').onclick=()=>{$('cadastroInicial').reset();$('cadastroInici
 $('cadastroInicial').onsubmit=e=>{e.preventDefault();const f=e.target;const v=Object.fromEntries(new FormData(f));if(!types.some(t=>t[0]===v.tipo)){msg('Selecione o tipo de veículo.');return;}v.nome=v.nome.trim();v.apelido=v.apelido.trim();v.placa=v.placa.toUpperCase();v.ano=Number(v.ano);v.id=uid();v.odometro=null;if(!v.nome){msg('Informe o modelo.');return;}if(commit({...state,veiculos:[...state.veiculos,v]})){f.reset();f.hidden=true;showVehicles();msg('Veículo cadastrado. Selecione-o para continuar.');}};
 $('voltarParceiro').onclick=()=>{$('escolhaVeiculo').hidden=true;$('escolha').hidden=false;};
 $('trocarVeiculo').onclick=()=>openVehicles($('filtroParceiro').value);
-for(const [id,n,bg,fg] of [...partners,['*','Painel geral','#475569','#fff']]){const b=element('button',n);b.style.background=bg;b.style.color=fg;b.onclick=()=>choose(id);$('parceiros').append(b);}
+const partnerLogos = {
+    ml: 'assets/parceiros/mercado-livre.png',
+    amazon: 'assets/parceiros/amazon.png',
+    shopee: 'assets/parceiros/shopee.svg',
+    uber: 'assets/parceiros/uber.png'
+};
+
+for (const [id, n, bg, fg] of [
+    ...partners,
+    ['*', 'Painel geral', '#475569', '#fff']
+]) {
+
+    const b = element('button', '');
+
+    b.classList.add('partner-card');
+    b.dataset.partner = id;
+    b.style.background = bg;
+    b.style.color = fg;
+    b.setAttribute('aria-label', n);
+
+    if (partnerLogos[id]) {
+
+        const img = document.createElement('img');
+        img.src = partnerLogos[id];
+        img.alt = n;
+        img.className = 'partner-logo';
+
+        img.onerror = () => {
+            img.remove();
+            b.textContent = n;
+        };
+
+        b.appendChild(img);
+
+    } else {
+
+        const icon = document.createElement('span');
+        icon.className = 'partner-icon';
+        icon.innerHTML = id === '*' 
+    ? `<svg viewBox="0 0 64 48" fill="currentColor">
+        <rect x="8" y="26" width="12" height="16" rx="2"/>
+        <rect x="26" y="16" width="12" height="26" rx="2"/>
+        <rect x="44" y="5" width="12" height="37" rx="2"/>
+       </svg>`
+    : `<svg viewBox="0 0 64 48" fill="none"
+        stroke="currentColor" stroke-width="2.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="7" width="32" height="29" rx="3"/>
+        <path d="M37 17H48L58 27V36H37M44 18V27H57"/>
+        <circle cx="17" cy="37" r="6"/>
+        <circle cx="47" cy="37" r="6"/>
+        <path d="M12 15H29M12 22H25"/>
+       </svg>`;
+
+        const label = document.createElement('span');
+        label.textContent = n;
+
+        b.appendChild(icon);
+        b.appendChild(label);
+    }
+
+    b.onclick = () => choose(id);
+
+    $('parceiros').append(b);
+}
+
 $('trocar').onclick=()=>{$('escolha').hidden=false;$('app').hidden=true;};
 $('filtroParceiro').onchange=()=>{const p=$('filtroParceiro').value;if(!blocked)commit({...state,parceiroAtual:p});for(const id of ['rota','despesa'])if(!$(id).dataset.edit)$(id).elements.parceiro.value=defaultPartner(id);render();};
 $('nova').onclick=()=>{$('rota').reset();tab('rotas');$('rota').scrollIntoView({block:'center',behavior:'smooth'});};
